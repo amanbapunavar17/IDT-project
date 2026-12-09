@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-teal-50: #f0fdfa;
+  --color-brand-teal-100: #ccfbf1;
+  --color-brand-teal-600: #0d9488;
+  --color-brand-teal-700: #0f766e;
+  --color-brand-teal-800: #115e59;
+  --color-brand-teal-900: #134e4a;
+
+  --color-medical-green-50: #f0fdf4;
+  --color-medical-green-700: #15803d;
+  --color-medical-green-800: #166534;
+
+  --color-clinical-blue-50: #f0f9ff;
+  --color-clinical-blue-700: #0369a1;
+  --color-clinical-blue-800: #075985;
+
+  --color-surface-canvas: #f8fafc;
+  --color-surface-card: #ffffff;
+  --color-ink-primary: #0f172a;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
+  --color-border-strong: #64748b;
+  --color-border-subtle: #cbd5e1;
+}
+
+:root {
+  color-scheme: light;
+  font-family: 'Nirmala UI', 'Noto Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #0f172a;
+  background-color: #f8fafc;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: #f8fafc;
+  color: #0f172a;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+/* Accessible skip link & visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-within {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.875rem 1.25rem;
+  background-color: #0f766e;
+  color: #ffffff;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Clear, high-contrast keyboard focus ring */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 3px;
+}
+
+/* Kiosk touch-friendly sizing using min-block-size so text never clips on zoom */
+.kiosk-touch-target {
+  min-block-size: 3rem;
+  min-inline-size: 3rem;
+}
+
+@media (pointer: coarse) {
+  .kiosk-touch-target {
+    min-block-size: 3.375rem;
+  }
+}
+
+/* Native <dialog> top-layer scroll containment and backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 2px solid #cbd5e1;
+  border-radius: 1.25rem;
+  padding: 0;
+  max-inline-size: min(92vw, 36rem);
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 24px 48px -12px rgb(15 23 42 / 0.28);
+}
+
+dialog::backdrop {
+  background-color: rgb(15 23 42 / 0.6);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Form controls follow modern accessible defaults */
+input, select, textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #b91c1c;
+}
+
+/* Windows Forced Colors (High Contrast Mode) support */
+@media (forced-colors: active) {
+  .kiosk-card {
+    border: 2px solid CanvasText;
+  }
+
+  :where(a:any-link, button, input, select, textarea):focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+
+/* A4 Digital Screening Report print layout (hides chrome/navigation cleanly) */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-hidden,
+  header,
+  nav[aria-label="Kiosk workflow"],
+  footer {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .report-print-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border-color: #94a3b8 !important;
+  }
+}
